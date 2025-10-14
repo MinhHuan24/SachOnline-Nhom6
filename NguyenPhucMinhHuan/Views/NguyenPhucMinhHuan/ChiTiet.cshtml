@@ -1,0 +1,88 @@
+﻿@model NguyenPhucMinhHuan.Models.SACH
+
+@{
+    ViewBag.Title = "ChiTiet";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Chi Tiết Sách </h2>
+<h2 style="text-align:center; color: red;">@Model.TenSach</h2>
+
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 20px; padding: 20px; background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 10px;">
+    <div style="width: 250px;">
+        <img src="~/Images/@Model.AnhBia" style="max-width: 100%; border: 1px solid #ddd; border-radius: 5px;" alt="@Model.TenSach" />
+    </div>
+
+    <div style="flex-grow: 1;">
+        <div style="margin-bottom: 10px; font-size: 18px; color: blue; font-weight: bold;">
+            @Model.TenSach
+        </div>
+
+        <div style="font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
+            @Html.Raw(@Model.MoTa.ToString().Replace("\n", "<br>"))
+        </div>
+
+        <div style="margin-bottom: 10px; font-size: 14px;">
+            <strong>Ngày cập nhật:</strong> @Html.FormatValue(@Model.NgayCapNhat, "{0:dd/MM/yyyy}")
+        </div>
+
+        <p style="margin-bottom: 10px; font-size: 14px; font-weight: bold;">
+            Số lượng:
+            <span>
+                @Model.SoLuongBan
+            </span>
+        </p>
+
+        <div style="font-size: 16px; color: green; font-weight: bold; margin-bottom: 10px;">
+            Giá bán: @Html.FormatValue(Model.GiaBan, "{0:#,##0}") VND
+        </div>
+
+        <button style="background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;"
+                onclick="location.href='@Url.Action("ThemGioHang", "GioHang", new { id = Model.MaSach, url = Request.Url.ToString() })'">
+            Add to Cart
+        </button>
+    </div>
+</div>
+<div>
+    <h3>Bình luận</h3>
+    @foreach (var comment in Model.COMMENTs.Where(c => c.ParentId == null))
+    {
+        <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
+            <p><strong>@comment.KHACHHANG.HoTen:</strong> @comment.Content</p>
+            <p>Đánh giá: @comment.Rate/5</p>
+            @if (Session["TaiKhoan"] != null)
+            {
+                @Html.ActionLink("Xóa", "Delete", "Comment", new { id = comment.Id }, new { onclick = "return confirm('Bạn có chắc chắn muốn xóa bình luận này?');" })
+            }
+            @foreach (var reply in Model.COMMENTs.Where(r => r.ParentId == comment.Id))
+            {
+                <div style="margin-left: 20px; border-left: 2px solid #ddd; padding-left: 10px;">
+                    <p><strong>@reply.KHACHHANG.HoTen:</strong> @reply.Content</p>
+                </div>
+            }
+            @using (Html.BeginForm("Reply", "Comment", FormMethod.Post))
+            {
+                @Html.Hidden("MaSach", Model.MaSach)
+                @Html.Hidden("parentId", comment.Id)
+                <textarea name="Content" placeholder="Trả lời bình luận" class="form-control"></textarea>
+                <input type="submit" value="Trả lời" class="btn btn-primary" />
+            }
+        </div>
+    }
+    @if (Session["TaiKhoan"] != null)
+    {
+        <h3>Viết bình luận mới</h3>
+        using (Html.BeginForm("Create", "Comment", FormMethod.Post))
+        {
+            @Html.Hidden("MaSach", Model.MaSach)
+            <textarea name="Content" placeholder="Nhập bình luận của bạn" class="form-control"></textarea>
+            <br />
+            <label for="Rate">Đánh giá:</label>
+            <input type="number" name="Rate" min="1" max="5" class="form-control" style="width: 100px;" />
+            <input type="submit" value="Gửi bình luận" class="btn btn-success" />
+        }
+    }
+    else
+    {
+        <p>Bạn cần <a href="@Url.Action("DangNhap", "User")">đăng nhập</a> để bình luận.</p>
+    }
+</div>

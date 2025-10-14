@@ -1,0 +1,52 @@
+﻿@model NguyenPhucMinhHuan.Models.NHAXUATBAN
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ChiTietNXB</title>
+</head>
+<body>
+    <div>
+        <h4>MANHAXUATBAN</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dd>
+                @Model.MaNXB
+            </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.TenNXB)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TenNXB)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.DiaChi)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.DiaChi)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.DienThoai)
+            </dd>
+
+        </dl>
+    </div>
+    <p>
+        <a href="~/NhaXuatBan/IndexNXB">Trở về</a>
+    </p>
+</body>
+</html>

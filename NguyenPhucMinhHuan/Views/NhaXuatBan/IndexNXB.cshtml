@@ -1,0 +1,60 @@
+﻿@model IEnumerable<NguyenPhucMinhHuan.Models.NHAXUATBAN>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>IndexNXB</title>
+</head>
+<body>
+    <p>
+        @Html.ActionLink("Create New", "ThemNXB")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                MÃ NHÀ XUẤT BẢN
+            </th>
+            <th>
+                TÊN NHÀ XUẤT BẢN
+            </th>
+            <th>
+                ĐỊA CHỈ
+            </th>
+            <th>
+                ĐIỆN THOẠI
+            </th>
+            <th></th>
+        </tr>
+    
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaNXB)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenNXB)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DiaChi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DienThoai)
+            </td>
+            <td>
+                @Html.ActionLink("Sửa", "SuaNXB", new { id = item.MaNXB }) |
+                <a href="~/NhaXuatBan/ChiTietNXB?id=@item.MaNXB">Xem chi tiết</a>
+                @Html.ActionLink("Details", "Details", new { id = item.MaNXB }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.MaNXB })
+            </td>
+        </tr>
+    }
+    
+    </table>
+</body>
+</html>

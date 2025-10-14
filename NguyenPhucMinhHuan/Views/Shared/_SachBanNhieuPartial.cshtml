@@ -1,0 +1,68 @@
+﻿@model IEnumerable<NguyenPhucMinhHuan.Models.SACH>
+
+<style>
+    .media-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .media {
+        width: 30%;
+        margin-bottom: 20px;
+        box-shadow: 0px 0px 5px rgba(0,0,0,0.1);
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+    }
+
+    /
+    .imgsachbannhieu {
+        width: 100px;
+        height: 150px;
+        transition: transform 0.3s ease-in-out;
+    }
+    .media-body {
+        margin-left: 15px;
+    }
+
+    .media-heading {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .media-body p {
+        margin: 0;
+        line-height: 1.4;
+        max-height: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: max-height 0.3s ease;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center">SÁCH BÁN NHIỀU</h2>
+
+    <div class="media-container">
+        @foreach (var item in Model)
+        {
+            <div class="media">
+                <div class="media-left">
+                    <a href="~/NguyenPhucMinhHuan/ChiTiet?id=@item.MaSach">
+                        <img class="media-object imgsachbannhieu" src="@Url.Content("~/Images/" + item.AnhBia)" alt="@item.TenSach">
+                    </a>
+                </div>
+                <div class="media-body">
+                    <h4 class="media-heading">@item.TenSach</h4>
+                    <p>
+                        @item.MoTa
+                    </p>
+
+                </div>
+            </div>
+        }
+    </div>
+    <hr>
+</div>

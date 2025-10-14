@@ -1,0 +1,230 @@
+﻿@{
+    ViewBag.Title = "DangKi";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<h2 style="text-align:center; margin-top: 30px; margin-bottom: 25px; color: #333;">ĐĂNG KÝ TÀI KHOẢN</h2>
+
+@* Hiển thị thông báo thành công *@
+@if (ViewBag.ThongBao != null && ViewBag.ErrorValidation == null)
+{
+    <div class="alert alert-success text-center" role="alert" style="max-width: 600px; margin: 0 auto 20px auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(40, 167, 69, 0.2);">
+        @ViewBag.ThongBao
+    </div>
+}
+@* Hiển thị thông báo lỗi tổng quát *@
+@if (ViewBag.ErrorValidation != null)
+{
+    <div class="alert alert-danger text-center" role="alert" style="max-width: 600px; margin: 0 auto 20px auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(220, 53, 69, 0.2);">
+        @ViewBag.ErrorValidation
+    </div>
+}
+
+@* CSS tích hợp trực tiếp vào View để bạn dễ dàng thấy sự thay đổi ngay lập tức.
+    Tuy nhiên, TỐT NHẤT bạn nên chuyển phần này vào file CSS riêng (ví dụ: Site.css)
+    và thêm link vào _LayoutUser.cshtml để quản lý mã sạch sẽ hơn. *@
+<style>
+    body {
+        background-color: #f8f9fa; /* Màu nền nhẹ nhàng */
+    }
+
+    .form-table {
+        width: 100%;
+        max-width: 600px; /* Điều chỉnh độ rộng tối đa của form */
+        margin: 0 auto; /* Căn giữa bảng */
+        padding: 30px;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        background-color: #ffffff;
+        box-sizing: border-box; /* Đảm bảo padding được tính vào tổng kích thước */
+    }
+
+        .form-table td {
+            padding: 12px 15px; /* Điều chỉnh padding cho các ô */
+            vertical-align: middle;
+            line-height: 1.5;
+        }
+
+            .form-table td:first-child {
+                width: 180px; /* Điều chỉnh độ rộng của cột label */
+                text-align: right;
+                padding-right: 25px;
+                font-weight: bold;
+                color: #555;
+            }
+
+    .form-control {
+        width: calc(100% - 10px); /* Điều chỉnh để phù hợp với padding và border */
+        padding: 10px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        box-sizing: border-box; /* Rất quan trọng để width hoạt động đúng */
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .form-control:focus {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+    /* CSS cho chức năng hiện/ẩn mật khẩu */
+    .password-container {
+        position: relative;
+        /* Không cần margin-bottom ở đây vì đã có padding của td */
+    }
+
+        .password-container .form-control { /* Áp dụng cho input bên trong container */
+            padding-right: 40px; /* Tạo không gian cho icon */
+            width: 100% !important; /* Đảm bảo input chiếm toàn bộ width của container */
+        }
+
+    .field-icon {
+        position: absolute;
+        right: 15px; /* Khoảng cách từ lề phải của input */
+        top: 50%;
+        transform: translateY(-50%); /* Căn giữa theo chiều dọc */
+        cursor: pointer;
+        color: #999; /* Màu mặc định của icon */
+        z-index: 2; /* Đảm bảo icon nằm trên input */
+        font-size: 1.1em;
+        transition: color 0.2s ease-in-out;
+    }
+
+        .field-icon:hover {
+            color: #333; /* Màu khi di chuột qua icon */
+        }
+
+    /* CSS cho thông báo lỗi và chú thích */
+    .error-message {
+        color: #dc3545; /* Màu đỏ của Bootstrap */
+        font-size: 0.85em;
+        margin-top: 5px;
+        display: block; /* Đảm bảo thông báo lỗi nằm trên một dòng riêng */
+    }
+
+    .form-text.text-muted {
+        font-size: 0.8em;
+        color: #6c757d !important; /* Màu xám của Bootstrap */
+        margin-top: 5px;
+        display: block; /* Đảm bảo chú thích nằm trên một dòng riêng */
+    }
+
+    .btn-primary {
+        padding: 10px 25px;
+        font-size: 1.1em;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px; /* Thêm khoảng cách phía trên nút */
+        background-color: #007bff;
+        border-color: #007bff;
+        transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004085;
+        }
+</style>
+
+<table class="form-table" align="center">
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+
+        <tr>
+            <td>Họ tên: </td>
+            <td>
+                @Html.TextBox("HoTen", ViewData["HoTen"] as string, new { @class = "form-control", placeholder = "Nhập họ tên của bạn" })
+                <span class="error-message">@ViewData["Err1"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Tên đăng nhập: </td>
+            <td>
+                @Html.TextBox("TenDN", ViewData["TenDN"] as string, new { @class = "form-control", placeholder = "Tên đăng nhập của bạn" })
+                <span class="error-message">@ViewData["Err2"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Email: </td>
+            <td>
+                @Html.TextBox("Email", ViewData["Email"] as string, new { @class = "form-control", placeholder = "VD: example@gmail.com" })
+                <span class="error-message">@ViewData["Err3"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Mật khẩu: </td>
+            <td>
+                <div class="password-container">
+                    @Html.Password("MatKhau", "", new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                    <span toggle="#MatKhau" class="fa fa-fw fa-eye field-icon toggle-password"></span>
+                </div>
+                <span class="error-message">@ViewData["Err4"]</span>
+                <span class="error-message">@ViewData["Err6"]</span>
+                <small class="form-text text-muted">
+                    Mật khẩu ít nhất 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+                </small>
+            </td>
+        </tr>
+        <tr>
+            <td>Xác nhận mật khẩu: </td>
+            <td>
+                <div class="password-container">
+                    @Html.Password("ConfirmMatKhau", "", new { @class = "form-control", placeholder = "Xác nhận mật khẩu" })
+                    <span toggle="#ConfirmMatKhau" class="fa fa-fw fa-eye field-icon toggle-password"></span>
+                </div>
+                <span class="error-message">@ViewData["Err5"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Địa chỉ: </td>
+            <td>
+                @Html.TextBox("DiaChi", ViewData["DiaChi"] as string, new { @class = "form-control", placeholder = "Nhập địa chỉ" })
+                <span class="error-message">@ViewData["Err7"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Điện thoại: </td>
+            <td>
+                @Html.TextBox("DienThoai", ViewData["DienThoai"] as string, new { @class = "form-control", placeholder = "VD: 09x-xxx-xxxx" })
+                <span class="error-message">@ViewData["Err8"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Ngày sinh: </td>
+            <td>
+                @Html.TextBox("NgaySinh", ViewData["NgaySinh"] as string, new { @class = "form-control", @type = "date" })
+                <span class="error-message">@ViewData["Err9"]</span>
+            </td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td>
+                <input type="submit" value="Đăng ký" class="btn btn-primary" />
+            </td>
+        </tr>
+    }
+
+</table>
+
+@* JavaScript cho chức năng hiện/ẩn mật khẩu.
+    TỐT NHẤT bạn nên chuyển phần này vào file JavaScript riêng
+    và thêm link vào _LayoutUser.cshtml sau khi jQuery đã được tải. *@
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            $(".toggle-password").click(function() {
+                $(this).toggleClass("fa-eye fa-eye-slash"); // Chuyển đổi icon mắt mở/mắt nhắm
+                var input = $($(this).attr("toggle")); // Lấy input tương ứng
+                if (input.attr("type") == "password") {
+                    input.attr("type", "text"); // Hiện mật khẩu
+                } else {
+                    input.attr("type", "password"); // Ẩn mật khẩu
+                }
+            });
+        });
+    </script>
+}

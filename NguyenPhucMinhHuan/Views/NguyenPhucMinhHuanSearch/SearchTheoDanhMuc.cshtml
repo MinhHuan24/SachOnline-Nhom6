@@ -1,0 +1,47 @@
+﻿@model IEnumerable<NguyenPhucMinhHuan.Models.SACH>
+@{
+    ViewBag.Title = "SearchTheoDanhMuc";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    .table {
+        width: 800px;
+    }
+</style>
+@using (Html.BeginForm("SearchTheoDanhMuc", "NguyenPhucMinhHuanSearch", FormMethod.Get))
+{
+    <p>
+        Chủ đề:
+        @Html.DropDownList("maCD", ViewBag.MaCD as SelectList, "Tất cả chủ đề", new { @class = "macd" })
+        Tên sách:
+        <input type="text" name="strSearch" value="@ViewBag.Search" placeholder="Nhập tên sách..." size="30" />
+        <input type="submit" value="Tìm kiếm" />
+    </p>
+}
+
+@if (Model != null && Model.Any())
+{
+    <h2>Kết quả tìm kiếm</h2>
+    <table class="table">
+        <tr>
+            <th>Tên Sách</th>
+            <th>Mô tả</th>
+            <th>Giá Bán</th>
+            <th>Chủ đề</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.TenSach)</td>
+                <td>@Html.DisplayFor(modelItem => item.MoTa)</td>
+                <td>@Html.DisplayFor(modelItem => item.GiaBan)</td>
+                <td>@Html.DisplayFor(modelItem => item.CHUDE.TenChuDe)</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>Không tìm thấy kết quả.</p>
+}

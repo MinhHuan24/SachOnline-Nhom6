@@ -1,0 +1,383 @@
+﻿@model NguyenPhucMinhHuan.Models.KHACHHANG
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Quên Mật Khẩu</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            -o-box-sizing: border-box;
+            -ms-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #fff; /* Keep white text for main body against dark background */
+            margin: 0 auto;
+            background: url(../../Images/welcome-login/login-6.jpg) no-repeat center center fixed; /* Keep original background image */
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        .welcome-hero {
+            position: relative;
+            background-position: center;
+            background-size: cover;
+            text-align: center;
+            height: 100%; /* Make sure it covers the full height */
+            width: 100%;
+            z-index: 1;
+        }
+
+            .welcome-hero:before {
+                position: fixed;
+                content: " ";
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(20, 40, 60, 0.8); /* Darker, less saturated blue overlay */
+                z-index: -1;
+            }
+
+            /* Keep h1, h4, p, a styles as they are for the form text */
+            .welcome-hero h1 {
+                font-size: 30px;
+                color: #fff;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2.4px;
+                line-height: 1.4;
+            }
+
+            .welcome-hero h4 {
+                text-align: center;
+                color: #FF6347; /* Tomato red for error, slightly softer */
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+        .dangky {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Ensure the form is vertically centered */
+        }
+
+        .form {
+            width: 40%;
+            max-width: 500px; /* Add max-width for better responsiveness */
+            padding: 40px; /* Add padding inside the form box */
+            border-radius: 8px; /* Rounded corners for the form box */
+            background-color: rgba(255, 255, 255, 0.1); /* Slightly transparent white background for the form itself */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+            backdrop-filter: blur(5px); /* Optional: blur effect behind the form */
+        }
+
+            .form h1 {
+                font-family: auto;
+                font-size: 30px;
+                color: #fff;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2.4px;
+                line-height: 1.4;
+                margin-bottom: 20px;
+            }
+
+            .form p {
+                margin-top: 20px;
+                font-size: 16px;
+                color: #fff; /* Text within form stays white */
+            }
+
+            .form a {
+                font-size: 18px;
+                color: #64B5F6; /* Softer blue for links */
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group label {
+                display: block;
+                text-align: left;
+                margin-bottom: 5px;
+                color: #fff; /* Label text color */
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 12px; /* Slightly more padding */
+                border: 1px solid #90CAF9; /* Lighter blue border */
+                border-radius: 4px;
+                background: #fff; /* White background for inputs */
+                color: #333; /* Input text color black */
+                font-size: 16px;
+            }
+
+            .form-group button {
+                background-color: #2196F3; /* Medium blue for buttons */
+                border: none;
+                color: #fff; /* White text on blue buttons */
+                cursor: pointer;
+                padding: 12px; /* Match input padding */
+                border-radius: 4px;
+                font-size: 16px;
+            }
+
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 12px 11px; /* Match input/button padding */
+            font-size: 18px;
+            color: #fff; /* White text on buttons */
+            font-weight: bold;
+            outline: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.12), 0 2px 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.12), 0 8px 10px rgba(0,0,0,0.12), 0 16px 20px rgba(0,0,0,0.12);
+            background-color: #2196F3; /* Medium blue for buttons */
+        }
+
+        /* Error messages */
+        .field-validation-error {
+            color: #FF6347; /* Consistent error color */
+        }
+
+        .aaa {
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #64B5F6; /* Softer blue for links */
+        }
+
+            .aaa i {
+                margin-right: 5px;
+            }
+
+            .aaa:hover {
+                color: #42A5F5; /* Slightly darker blue on hover */
+            }
+
+        /* Password toggle specific styles */
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+
+            .password-container input {
+                padding-right: 40px; /* Make space for the icon */
+                width: 100%;
+            }
+
+            .password-container .toggle-password {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: #888; /* Darker icon color for better contrast */
+                font-size: 1.2em;
+            }
+    </style>
+</head>
+<body>
+    <div class="welcome-hero">
+        <div class="dangky">
+            <div class="form">
+                <h1>QUÊN MẬT KHẨU</h1>
+                <h4>@ViewBag.ThongBao</h4>
+
+                @using (Html.BeginForm("QuenMatKhau", "User", FormMethod.Post, new { id = "quenMatKhauForm" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div id="emailSection">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <button type="button" class="btn btn-primary" onclick="guiMaOTP()">Gửi mã OTP</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="otpSection">
+                        <div class="form-group">
+                            <label for="otp" class="control-label col-md-2">Mã OTP:</label>
+                            <div class="col-md-10">
+                                <input type="text" id="otp" name="otp" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <input type="button" value="Xác nhận OTP" class="btn btn-primary" onclick="xacNhanOTP()" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="matKhauSection">
+                        <div class="form-group">
+                            <label for="matKhauMoi" class="control-label col-md-2">Mật khẩu mới:</label>
+                            <div class="col-md-10 password-container">
+                                <input type="password" id="matKhauMoi" name="matKhauMoi" class="form-control" />
+                                <i class="fas fa-eye toggle-password" id="togglePasswordMoi"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="xacNhanMatKhau" class="control-label col-md-2">Xác nhận mật khẩu:</label>
+                            <div class="col-md-10 password-container">
+                                <input type="password" id="xacNhanMatKhau" name="xacNhanMatKhau" class="form-control" />
+                                <i class="fas fa-eye toggle-password" id="togglePasswordXacNhan"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <input type="button" value="Cập nhật mật khẩu" class="btn btn-primary" onclick="capNhatMatKhau()" />
+                            </div>
+                        </div>
+                    </div>
+                }
+                <p>Đăng nhập <a href="@Url.Action("DangNhap", "User")">tại đây</a></p>
+                <p>Tạo tài khoản mới? <a href="@Url.Action("DangKi", "User")">Đăng Ký</a> ngay</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+    function guiMaOTP() {
+        var email = $("#Email").val();
+
+        $.ajax({
+            url: '@Url.Action("QuenMatKhau", "User")',
+            type: 'POST',
+            data: { email: email },
+            success: function (result) {
+                if (result.success) {
+                    // Email hợp lệ, gửi mail thành công
+                    alert("Mã OTP đã được gửi đến email của bạn.");
+                } else {
+                    // Email không hợp lệ, hiển thị thông báo lỗi
+                    alert(result.errorMessage);
+                }
+            },
+            error: function () {
+                alert("Có lỗi xảy ra.");
+            }
+        });
+    }
+
+    function xacNhanOTP() {
+        var otp = document.getElementById("otp").value;
+
+        // Gửi yêu cầu AJAX đến action NhapOTP
+        $.ajax({
+            url: '@Url.Action("NhapOTP", "User")',
+            type: 'POST',
+            data: { otp: otp },
+            success: function (result) {
+                if (result.success) {
+                    alert("Mã OTP chính xác.");
+                } else {
+                    // OTP không hợp lệ, hiển thị thông báo lỗi
+                    alert(result.errorMessage);
+                }
+            },
+            error: function () {
+                alert("Có lỗi xảy ra.");
+            }
+        });
+    }
+
+    function capNhatMatKhau() {
+        var matKhauMoi = document.getElementById("matKhauMoi").value;
+        var xacNhanMatKhau = document.getElementById("xacNhanMatKhau").value;
+
+        // Kiểm tra mật khẩu mới và xác nhận mật khẩu có trùng khớp không
+        if (matKhauMoi !== xacNhanMatKhau) {
+            alert("Mật khẩu mới và xác nhận mật khẩu không trùng khớp.");
+            return;
+        }
+
+        // Gửi yêu cầu AJAX đến action DatLaiMatKhau
+        $.ajax({
+            url: '@Url.Action("DatLaiMatKhau", "User")',
+            type: 'POST',
+            data: { matKhauMoi: matKhauMoi },
+            success: function (result) {
+                if (result.success) {
+                    // Cập nhật mật khẩu thành công, hiển thị thông báo thành công
+                    alert(result.successMessage);
+                    window.location.href = '@Url.Action("DangNhap", "User")'; // Chuyển hướng đến trang đăng nhập
+                } else {
+                    // Cập nhật mật khẩu thất bại, hiển thị thông báo lỗi
+                    alert(result.errorMessage);
+                }
+            },
+            error: function () {
+                alert("Có lỗi xảy ra.");
+            }
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        const togglePasswordMoi = document.querySelector('#togglePasswordMoi');
+        const matKhauMoi = document.querySelector('#matKhauMoi');
+
+        if (togglePasswordMoi && matKhauMoi) {
+            togglePasswordMoi.addEventListener('click', function (e) {
+                // Toggle the type attribute
+                const type = matKhauMoi.getAttribute('type') === 'password' ? 'text' : 'password';
+                matKhauMoi.setAttribute('type', type);
+                // Toggle the eye slash icon
+                this.classList.toggle('fa-eye-slash');
+                this.classList.toggle('fa-eye');
+            });
+        }
+
+        const togglePasswordXacNhan = document.querySelector('#togglePasswordXacNhan');
+        const xacNhanMatKhau = document.querySelector('#xacNhanMatKhau');
+
+        if (togglePasswordXacNhan && xacNhanMatKhau) {
+            togglePasswordXacNhan.addEventListener('click', function (e) {
+                // Toggle the type attribute
+                const type = xacNhanMatKhau.getAttribute('type') === 'password' ? 'text' : 'password';
+                xacNhanMatKhau.setAttribute('type', type);
+                // Toggle the eye slash icon
+                this.classList.toggle('fa-eye-slash');
+                this.classList.toggle('fa-eye');
+            });
+        }
+    });
+</script>
+

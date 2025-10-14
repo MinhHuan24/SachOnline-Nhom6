@@ -1,0 +1,106 @@
+﻿@using NguyenPhucMinhHuan.Models
+@{
+    ViewBag.Title = "DatHang";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+    KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-success mb-4">THÔNG TIN ĐƠN HÀNG</h2>
+
+    <div class="table-responsive mb-5">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Mã Sách</th>
+                    <th>Tên Sách</th>
+                    <th>Ảnh Bìa</th>
+                    <th>Số Lượng</th>
+                    <th>Đơn Giá</th>
+                    <th>Thành Tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.iMaSach</td>
+                        <td>@item.sTenSach</td>
+                        <td><img src="~/Images/@item.sAnhBia" style="width: 80px;" /></td>
+                        @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { iMaSach = item.iMaSach }))
+                        {
+                            <td>@item.iSoLuong</td>
+                            <td>@string.Format("{0:#,##0,0}", item.dDonGia)</td>
+                            <td>@string.Format("{0:#,##0,0}", item.dThanhTien)</td>
+                        }
+                    </tr>
+                }
+                <tr class="text-danger font-weight-bold">
+                    <td colspan="3" class="text-right">Số lượng sách:</td>
+                    <td colspan="3">@string.Format("{0:#,##0}", ViewBag.TongSoLuong)</td>
+                </tr>
+                <tr class="text-danger font-weight-bold">
+                    <td colspan="3" class="text-right">Tổng tiền:</td>
+                    <td colspan="3">@string.Format("{0:#,##0,0}", ViewBag.TongTien) VNĐ</td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="text-right">
+                        @Html.ActionLink("TRỞ VỀ GIỎ HÀNG", "GioHang", "GioHang", null, new { @class = "btn btn-outline-primary" })
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="text-center text-success mb-4">THÔNG TIN ĐẶT HÀNG</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            @using (Html.BeginForm())
+            {
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Họ tên khách hàng:</label>
+                    <div class="col-sm-8 pt-2 font-weight-bold">@kh.HoTen</div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Địa chỉ:</label>
+                    <div class="col-sm-8 pt-2 font-weight-bold">@kh.DiaChi</div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Điện thoại:</label>
+                    <div class="col-sm-8 pt-2 font-weight-bold">@kh.DienThoai</div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Ngày đặt:</label>
+                    <div class="col-sm-8 pt-2 font-weight-bold">@DateTime.Now.ToShortDateString()</div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Ngày giao:</label>
+                    <div class="col-sm-8">
+                        <input type="date" name="NgayGiao" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Phương thức thanh toán:</label>
+                    <div class="col-sm-8 pt-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="thanhtoan" value="nhanhang" checked />
+                            <label class="form-check-label">Thanh toán khi nhận hàng</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="thanhtoan" value="vivnpay" />
+                            <label class="form-check-label">Thanh toán qua ví VNPay</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group text-center mt-4">
+                    <input type="submit" value="ĐẶT HÀNG" class="btn btn-success px-5" />
+                </div>
+            }
+        </div>
+    </div>
+</div>

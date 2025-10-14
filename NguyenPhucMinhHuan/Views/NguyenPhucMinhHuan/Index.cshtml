@@ -1,0 +1,160 @@
+﻿@using NguyenPhucMinhHuan.Models;
+@using PagedList.Mvc;
+@model PagedList.PagedList<SACH>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<style>
+    .thumbnail {
+        margin: 10px auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background-color: #fff;
+        padding: 15px;
+        text-align: center;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .thumbnail img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+    .caption h4 {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .caption p {
+        margin-bottom: 10px;
+    }
+
+    /* Style cho nút Add to Cart */
+    .caption a.btn {
+        background-color: #007bff;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+        .caption a.btn:hover {
+            background-color: #0056b3;
+        }
+
+    /* Style cho nút Mượn Sách */
+    .caption button.btn-success { /* Sử dụng class btn-success cho nút Mượn */
+        background-color: #28a745; /* Màu xanh lá cây */
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: none; /* Loại bỏ viền mặc định của button */
+        cursor: pointer; /* Biến con trỏ thành hình bàn tay */
+        transition: background-color 0.3s ease;
+    }
+
+        .caption button.btn-success:hover {
+            background-color: #218838; /* Màu xanh lá cây đậm hơn khi hover */
+        }
+
+    .book-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px; /* Khoảng cách giữa các item sách */
+        justify-content: center;
+    }
+
+    .book-item {
+        /* Điều chỉnh flex-basis và max-width để có 3 cột trên màn hình lớn, 
+           và cho phép stack trên màn hình nhỏ hơn */
+        flex: 1 1 calc(33.333% - 20px); /* 3 item mỗi hàng trừ đi khoảng cách */
+        max-width: calc(33.333% - 20px);
+        box-sizing: border-box;
+        display: flex; /* Sử dụng flex để thumbnail chiếm hết chiều cao */
+        flex-direction: column;
+    }
+
+        .book-item .thumbnail {
+            flex-grow: 1; /* Thumbnail chiếm hết chiều cao còn lại trong book-item */
+        }
+
+
+    /* Container cho cả hai nút */
+    .button-group {
+        display: flex; /* Sử dụng flexbox để các nút nằm trên một hàng */
+        justify-content: center; /* Căn giữa các nút */
+        gap: 10px; /* Khoảng cách giữa nút Add to Cart và nút Mượn Sách */
+        margin-top: 10px; /* Khoảng cách trên cùng */
+        align-items: center; /* Căn giữa theo chiều dọc nếu chiều cao khác nhau */
+    }
+
+    /* Đảm bảo form không ảnh hưởng đến layout flexbox */
+    .borrow-form-inline {
+        display: inline-block; /* Hiển thị như block nhưng không chiếm hết chiều rộng */
+        margin: 0; /* Loại bỏ margin mặc định của form */
+        padding: 0; /* Loại bỏ padding mặc định của form */
+    }
+
+    /* Style cho văn bản "Hết sách mượn" */
+    .text-danger {
+        color: #dc3545; /* Màu đỏ */
+        font-weight: bold;
+    }
+</style>
+
+
+<div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+    <h2 class="text-center">SÁCH MỚI</h2>
+    <hr>
+    <div class="book-container">
+        @foreach (var sach in Model)
+        {
+            <div class="book-item">
+                <div class="thumbnail">
+                    <a href="~/NguyenPhucMinhHuan/ChiTiet?id=@sach.MaSach">
+                        <img src="~/Images/@sach.AnhBia" alt="Thumbnail Image 1" class="img-responsive img-rounded imgbook">
+                    </a>
+                    <div class="caption">
+                        <h4 style="min-height:70px;">
+                            @* Link đến trang chi tiết sách *@
+                            <a href="~/NguyenPhucMinhHuan/ChiTiet?id=@sach.MaSach">@sach.TenSach</a>
+                        </h4>
+                        @* Container chứa cả hai nút *@
+                    <div class="button-group">
+                        <a href="@Url.Action("ThemGioHang", "GioHang", new { id = sach.MaSach, url = Request.Url.ToString() })" class="btn btn-primary" role="button">
+                            <span class="glyphicon glyphicon-shopping-cart" aria-hidden="true"></span> Add to Cart
+                        </a>
+                        @if (sach.SoLuongTon > 0)
+                        {
+                            <a href="@Url.Action("XacNhanMuon", "MuonTra", new { id = sach.MaSach })" class="btn btn-success" role="button">
+                                <span class="glyphicon glyphicon-book" aria-hidden="true"></span> Mượn sách
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-default" disabled>
+                                <span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Hết sách
+                            </button>
+                        }
+                    </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    Trang @(Model.PageCount<Model.PageNumber?0:Model.PageNumber)/@Model.PageCount
+    <div class="text-center">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page = page }))
+    </div>
+</div>
+@section SachBanNhieu{
+    @Html.Action("_SachBanNhieuPartial", "NguyenPhucMinhHuan")
+}
+

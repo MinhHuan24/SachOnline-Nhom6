@@ -1,0 +1,135 @@
+﻿@model NguyenPhucMinhHuan.Models.ADMIN
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Register</title>
+    <style>
+        /* General reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Centered form container */
+        .register                                                          {
+            width: 480px;
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Form fieldset styling */
+        .boxBody {
+            padding: 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #555;
+            margin-left: 10px;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+            input[type="text"]:focus,
+            input[type="tel"]:focus,
+            input[type="password"]:focus {
+                border-color: #4CAF50;
+                outline: none;
+            }
+
+        /* Error message styling */
+        p {
+            font-style: italic;
+            color: red;
+            margin: 0.5rem 0;
+        }
+
+        /* Button styling */
+        .btnRegister {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+            .btnRegister:hover {
+                background-color: #45a049;
+            }
+
+        footer {
+            margin-top: 1rem;
+        }
+    </style>
+
+</head>
+<body>
+    @*    <h2 style="text-align: center;">Admin Registration</h2>*@
+
+    <form action="@Url.Action("Register", "Home", new { area = "Admin" })" method="post" class="box register">
+
+
+        <fieldset class="boxBody">
+            <label for="HoTen">Họ và tên</label>
+            <input type="text" name="HoTen" id="HoTen" required />
+
+            <label for="DienThoai">Số điện thoại</label>
+            <input type="tel" name="DienThoai" id="DienThoai" required />
+
+            <label for="TenDN">Tên đăng nhập</label>
+            <input type="text" name="TenDN" id="TenDN" required />
+
+            <label for="MatKhau">Mật khẩu</label>
+            <input type="password" name="MatKhau" id="MatKhau" required />
+
+            <p style="font-style:italic; color:red; margin:0px;">@ViewBag.Message</p>
+        </fieldset>
+        @Html.ActionLink("Đăng nhập", "Login")
+
+        <footer>
+            <input type="submit" class="btnRegister" value="Đăng ký">
+        </footer>
+    </form>
+</body>
+</html>

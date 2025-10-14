@@ -1,0 +1,163 @@
+﻿@model NguyenPhucMinhHuan.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "DeleteKH";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Xác nhận thông tin cần xóa</h2>
+<div class="form-horizontal">
+    <h3>Bạn quyết định xóa khách hàng này?</h3>
+    <h4>@Html.Raw(ViewBag.ThongBao)</h4>
+    <div>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                Họ tên:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.HoTen)
+            </dd>
+
+            <dt>
+                Tài khoản:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TaiKhoan)
+            </dd>
+
+            <dt>
+                Mật khẩu:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.MatKhau)
+            </dd>
+
+            <dt>
+                Email:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            <dt>
+                Địa chỉ:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.DiaChi)
+            </dd>
+
+            <dt>
+                Điện thoại:
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.DienThoai)
+            </dd>
+        </dl>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <div class="text-right" style="padding-right: 40px">
+                    <input type="submit" value="Xóa" class="btn btn-danger" />
+                    <a href="@Url.Action("IndexKH", "QLKhachHang", new { area = "Admin" })" class="btn btn-primary">Quay về danh sách khách hàng</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<style>
+
+    h2 {
+        text-align: center;
+    }
+    /* Đặt font mặc định cho toàn bộ form */
+    .form-horizontal {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9; /* Màu nền nhạt */
+        border: 1px solid #ddd; /* Viền nhạt */
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng */
+    }
+
+        .form-horizontal h3 {
+            color: #d9534f; /* Màu đỏ nhấn mạnh */
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .form-horizontal h4 {
+            color: #5bc0de; /* Màu xanh nhẹ */
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+    .dl-horizontal dt {
+        padding-left: 80px;
+        text-align: left;
+        color: #555;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .dl-horizontal dd {
+        margin-left: 0; /* Canh đều */
+        margin-bottom: 15px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .dl-horizontal img {
+        max-width: 40%; /* Đảm bảo ảnh không vượt quá khung */
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #ddd; /* Viền nhẹ */
+        margin-top: 10px;
+    }
+
+    /* Style cho các nút */
+    .form-horizontal .btn {
+        padding: 8px 15px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .form-horizontal .btn-danger {
+        background-color: #d9534f; /* Màu đỏ */
+        border-color: #d43f3a;
+        color: #fff;
+    }
+
+        .form-horizontal .btn-danger:hover {
+            background-color: #c9302c;
+            border-color: #ac2925;
+        }
+
+    .form-horizontal .btn-primary {
+        background-color: #337ab7; /* Màu xanh */
+        border-color: #2e6da4;
+        color: #fff;
+    }
+
+        .form-horizontal .btn-primary:hover {
+            background-color: #286090;
+            border-color: #204d74;
+        }
+
+    .form-horizontal .text-right {
+        text-align: right;
+        margin-top: 20px;
+    }
+
+    .form-horizontal .dl-horizontal dd {
+        margin-left: 22%;
+    }
+</style>

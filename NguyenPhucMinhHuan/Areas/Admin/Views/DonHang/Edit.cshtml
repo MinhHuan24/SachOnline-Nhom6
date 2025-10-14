@@ -1,0 +1,70 @@
+﻿@model NguyenPhucMinhHuan.Models.DONDATHANG
+
+@{
+    ViewBag.Title = "Chỉnh sửa Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center">CHỈNH SỬA ĐƠN HÀNG #@Model.MaDonHang</h2>
+<hr />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Thông tin Đơn hàng</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.MaDonHang)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaKH, "Khách hàng", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DisplayFor(model => model.KHACHHANG.HoTen)
+                @Html.HiddenFor(model => model.MaKH)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NgayDat, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Model.NgayDat?.ToString("dd/MM/yyyy")
+                @Html.HiddenFor(model => model.NgayDat)
+                @Html.HiddenFor(model => model.NgayGiao)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DaThanhToan, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.DaThanhToan)
+                    @Html.ValidationMessageFor(model => model.DaThanhToan, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TinhTrangGiaoHang, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.TinhTrangGiaoHang, new SelectList(new List<int> { 1, 2, 3, 4, 5 }), "Chọn trạng thái", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TinhTrangGiaoHang, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu thay đổi" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+<hr />
+
+<p>
+    @Html.ActionLink("Hủy bỏ", "Details", new { id = Model.MaDonHang }, new { @class = "btn btn-default" })
+    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn btn-default" })
+</p>
+

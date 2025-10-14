@@ -1,0 +1,88 @@
+﻿@model NguyenPhucMinhHuan.Models.DONDATHANG
+
+@{
+    ViewBag.Title = "Chi tiết Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center">CHI TIẾT ĐƠN HÀNG #@Model.MaDonHang</h2>
+<hr />
+
+<div>
+    <h4>Thông tin Đơn hàng</h4>
+    <dl class="dl-horizontal">
+        <dt>Mã Đơn hàng:</dt>
+        <dd>@Html.DisplayFor(model => model.MaDonHang)</dd>
+
+        <dt>Khách hàng:</dt>
+        @* Hiển thị tên khách hàng qua Navigation Property. Đảm bảo Navigation Property là KHACHHANG và đã được .Include() trong Action Details *@
+        <dd>@Html.DisplayFor(model => model.KHACHHANG.HoTen)</dd>
+
+        <dt>Ngày đặt:</dt>
+        @* Sử dụng Html.FormatValue cho ngày đặt *@
+        <dd>@Html.FormatValue(Model.NgayDat, "{0:dd/MM/yyyy}")</dd>
+
+        <dt>Ngày giao (dự kiến):</dt>
+        @* Sử dụng Html.FormatValue cho ngày giao *@
+        <dd>@Html.FormatValue(Model.NgayGiao, "{0:dd/MM/yyyy}")</dd>
+
+        <dt>Đã thanh toán:</dt>
+        <dd>@(Model.DaThanhToan ?? false ? "Rồi" : "Chưa")</dd>
+
+        <dt>Tình trạng giao hàng:</dt>
+        @* Hiển thị trạng thái giao hàng (hiện tại hiển thị số, bạn có thể cần ánh xạ số sang chữ) *@
+        <dd>@Html.DisplayFor(model => model.TinhTrangGiaoHang)</dd>
+    </dl>
+</div>
+
+<h4>Các mặt hàng trong Đơn hàng</h4>
+
+@if (Model.CHITIETDATHANGs != null && Model.CHITIETDATHANGs.Any())
+{
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Tên Sách</th>
+                <th>Số Lượng</th>
+                <th>Đơn Giá</th>
+                <th>Thành Tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.CHITIETDATHANGs)
+            {
+                <tr>
+                    @* Hiển thị tên sách qua Navigation Property CHITIETDATHANGs -> SACH. Đảm bảo Navigation Property là SACH và đã được .Include() *@
+                    <td>@Html.DisplayFor(modelItem => item.SACH.TenSach)</td>
+                    <td>@Html.DisplayFor(modelItem => item.SoLuong)</td>
+                    @* Sử dụng Html.FormatValue cho đơn giá *@
+                    <td>@Html.FormatValue(item.DonGia, "{0:N0}") VNĐ</td>
+                    @* Tính và sử dụng Html.FormatValue cho thành tiền, xử lý Nullable *@
+                    <td>@Html.FormatValue(((item.SoLuong ?? 0) * (item.DonGia ?? 0)), "{0:N0}") VNĐ</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    {
+        decimal? calculatedTongTien = 0;
+        if (Model != null && Model.CHITIETDATHANGs != null)
+        {
+            calculatedTongTien = Model.CHITIETDATHANGs.Sum(ct => (ct.SoLuong ?? 0) * (ct.DonGia ?? 0));
+        }
+        // Sử dụng Html.FormatValue cho tổng tiền
+        <p class="text-right"><strong>Tổng cộng:</strong> @Html.FormatValue(calculatedTongTien, "{0:N0}") VNĐ</p>
+    }
+
+}
+else
+{
+    <p>Đơn hàng này chưa có mặt hàng nào.</p>
+}
+
+<hr />
+
+<p>
+    @Html.ActionLink("Sửa Đơn hàng", "Edit", new { id = Model.MaDonHang }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn btn-default" })
+</p>

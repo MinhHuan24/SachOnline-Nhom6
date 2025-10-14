@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap eCommerce Template</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <!-- Thêm link đến thư viện Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style type="text/css">
+        .imgbook {
+            transition: all 1s ease-in;
+            width: 400px;
+        }
+
+            .imgbook:hover {
+                transform: scale(0.9);
+                cursor: pointer;
+            }
+
+        .imgsachbannhieu {
+            width: 100px;
+        }
+        
+    </style>
+    <title>@ViewBag.Title</title>
+    @* @Styles.Render("~/Content/css")
+        @Scripts.Render("~/Scripts/js")*@
+</head>
+<body>
+    <nav class="navbar navbar-inverse">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                        data-target="#navAdmin" aria-expanded="false">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="@Url.Action("Index","Home")">
+                    SachOnlineAdmin
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navAdmin">
+                <ul class="nav navbar-nav">
+                    <li><a href="@Url.Action("Index","Sach")">QUẢN LÝ SÁCH</a> </li>
+                    <li><a href="@Url.Action("Index","ChuDe")">QUẢN LÝ CHỦ ĐỀ</a> </li>
+                    <li><a href="@Url.Action("Index","NXBAdmin")">QUẢN LÝ NXB</a></li>
+                    <li><a href="@Url.Action("Index","Menu")">QUẢN LÝ MENU</a></li>
+                    <li><a href="@Url.Action("Index","TrangTin")">QUẢN LÝ TRANG</a></li>
+                    <li><a href="@Url.Action("IndexKH","KhachHangAdmin")">QUẢN LÝ KHÁCH HÀNG</a></li>
+                    <li><a href="@Url.Action("Index","DonHang")">QUẢN LÝ ĐƠN HÀNG</a></li>
+                </ul>
+            </div>
+            <div>
+                    <ul class="navbar-nav ms-auto">
+                        @if (Session["Admin"] != null)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link text-light" href="#" id="userDropdown" role="button">
+                                    Xin chào, @((Session["Admin"] as NguyenPhucMinhHuan.Models.ADMIN).HoTen)
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link text-light" href="@Url.Action("Logout", "Home")">Đăng xuất</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link text-light" href="@Url.Action("Login", "Home")" id="userDropdown" role="button">
+                                    Đăng nhập
+                                </a>
+
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link text-light" href="@Url.Action("Register", "Home")" id="userDropdown" role="button">
+                                    Đăng ký
+                                </a>
+                            </li>
+                        }
+                    </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+    <footer class="container well">
+        <div style="text-align:center;">
+            <p>ADMIN</p>
+        </div>
+    </footer>
+    <!-- Render các script từ view -->
+    @RenderSection("script", required: false)
+</body>
+</html>

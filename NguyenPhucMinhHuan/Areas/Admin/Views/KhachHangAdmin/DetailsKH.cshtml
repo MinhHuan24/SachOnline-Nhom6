@@ -1,0 +1,114 @@
+﻿@model NguyenPhucMinhHuan.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "DetailsKH";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Chi tiết thông tin khách hàng</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Họ & tên:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HoTen)
+        </dd>
+
+        <dt>
+            Tài khoản:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TaiKhoan)
+        </dd>
+
+        <dt>
+            Mật khẩu:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MatKhau)
+        </dd>
+
+        <dt>
+            Email:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+
+        <dt>
+            Địa chỉ:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DiaChi)
+        </dd>
+
+        <dt>
+            Số điện thoại:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DienThoai)
+        </dd>
+        <div class="action-buttons">
+            <a href="@Url.Action("EditKH", new { id = Model.MaKH })" class="btn btn-warning">Sửa</a>
+            <a href="@Url.Action("IndexKH", "QLKhachHang", new { area = "Admin" })" class="btn btn-primary">Quay về trang Quản lý khách hàng</a>
+        </div>
+
+    </dl>
+
+</div>
+
+<style>
+    h2 {
+        font-size: 28px;
+        color: #000;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /* Khung hiển thị thông tin */
+    dl.dl-horizontal {
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+        /* Tiêu đề của mỗi thông tin */
+        dl.dl-horizontal dt {
+            font-weight: bold;
+            width: 180px;
+            float: left;
+            clear: left;
+            margin-bottom: 10px;
+            color: #555;
+            text-align: left;
+            padding-left: 50px;
+        }
+
+        /* Nội dung của mỗi thông tin */
+        dl.dl-horizontal dd {
+            margin-left: 180px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+    .action-buttons {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .btn {
+        margin: 5px;
+    }
+</style>

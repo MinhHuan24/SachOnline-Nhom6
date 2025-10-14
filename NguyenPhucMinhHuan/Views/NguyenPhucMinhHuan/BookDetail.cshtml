@@ -1,0 +1,22 @@
+﻿@model NguyenPhucMinhHuan.Models.SACH
+
+@{
+    ViewBag.Title = "BookDetail";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<h2>BookDetail</h2>
+
+<div>
+    @Model.TenSach
+</div>
+<div>
+    <img src="~/Images/@Model.AnhBia"
+</div>
+<div>
+    @Html.Raw(@Model.MoTa)
+</div>
+<p>@Model.NgayCapNhat</p>
+<p>@Model.SoLuongBan</p>
+<p>@Model.GiaBan</p>
+    

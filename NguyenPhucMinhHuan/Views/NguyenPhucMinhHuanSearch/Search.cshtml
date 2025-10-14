@@ -1,0 +1,72 @@
+﻿@model IEnumerable<NguyenPhucMinhHuan.Models.SACH>
+
+@{
+    ViewBag.Title = "Search";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+@if (Model != null)
+{
+    if (Model.Count() > 0)
+    {
+        <h2>KẾT QUẢ TÌM VỚI TỪ KHÓA: @ViewBag.strSearch</h2>
+        <table class="table">
+            <tr>
+                <th>
+                    STT
+                </th>
+                <th>
+                    Tên sách
+                </th>
+
+                <th>
+                    Ảnh bìa
+                </th>
+
+                <th>
+                    Giá bán
+                </th>
+                <th>
+                    Tên chủ đề
+                </th>
+                <th>
+                    Tên nhà xuất bản
+                </th>
+            </tr>
+            @{
+                int i = 0;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @(++i )
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TenSach)
+                    </td>
+                    <td>
+                        <img src="~/Images/@item.AnhBia" style="width:120px;" />
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.GiaBan)
+                    </td>
+                    <td>
+                        @item.CHUDE.TenChuDe
+                    </td>
+                    <td>
+                        @item.NHAXUATBAN.TenNXB
+                    </td>
+                    <td>
+                     <a href="@Url.Action("ChiTiet","NguyenPhucMinhHuan", new { id = item.MaSach })">Chi tiết </a>
+                    </td>
+            </tr>
+        }
+
+        </table>
+    }
+    else
+    {
+        <h2>s@ViewBag.strSearch</h2>
+    }
+
+}

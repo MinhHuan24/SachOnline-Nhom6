@@ -1,0 +1,14 @@
+﻿@{
+    ViewBag.Title = "Kết quả xác nhận email";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml"; // Hoặc layout chính của bạn
+}
+
+<h2 style="text-align:center;">Kết quả xác nhận email</h2>
+
+<h4 style="color: @(ViewBag.Message.Contains("thành công") ? "green" : "red"); text-align:center;">
+    @ViewBag.Message
+</h4>
+
+<p style="text-align:center;">
+    <a href="@Url.Action("DangNhap", "User")">Nhấn vào đây để đăng nhập</a>
+</p>

@@ -1,0 +1,83 @@
+﻿@model NguyenPhucMinhHuan.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<h2 class="text-center mt-4 mb-4" style="font-weight:700; font-size:2.5rem; color:#2c3e50; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    THÔNG TIN CÁ NHÂN
+</h2>
+<hr style="border-top: 3px solid #3498db; width: 80px; margin: 0 auto 40px;" />
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 info-card p-5 rounded shadow-lg bg-white">
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Mã khách hàng:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.MaKH)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Họ tên:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.HoTen)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Tài khoản:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.TaiKhoan)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Email:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.Email)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Địa chỉ:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.DiaChi)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Điện thoại:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">@Html.DisplayFor(m => m.DienThoai)</div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Ngày sinh:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">
+                    @Html.FormatValue(Model.NgaySinh, "{0:dd/MM/yyyy}")
+                </div>
+            </div>
+
+            <div class="mb-4 row align-items-center">
+                <label class="col-sm-4 font-weight-bold text-primary" style="font-size:1.25rem;">Email đã xác thực:</label>
+                <div class="col-sm-8" style="font-size:1.2rem; color:#34495e; font-weight:600;">
+                    @((Model.IsVerified) ? "Có" : "Không")
+                </div>
+            </div>
+
+            <hr style="border-top: 2px solid #3498db; margin: 40px 0;" />
+
+            <div class="text-right">
+                @Html.ActionLink("Chỉnh sửa thông tin", "EditProfile", null, new { @class = "btn btn-primary btn-lg mr-3 px-4" })
+                @Html.ActionLink("Quay lại trang chủ", "Index", "Home", null, new { @class = "btn btn-outline-secondary btn-lg px-4" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .info-card {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        transition: box-shadow 0.3s ease;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+        .info-card:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+</style>

@@ -1,0 +1,84 @@
+﻿@model List<NguyenPhucMinhHuan.Models.LichSuMuonViewModel>
+@{
+    ViewBag.Title = "Lịch sử mượn sách";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4" style="font-weight: 700; font-size: 2.2rem;">LỊCH SỬ MƯỢN SÁCH</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-primary text-white">
+                <tr>
+                    <th>STT</th>
+                    <th>Tên sách</th>
+                    <th>Ngày mượn</th>
+                    <th>Hạn trả</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    int stt = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@stt</td>
+                            <td>@item.TenSach</td>
+                            <td>@item.NgayMuon.ToString("dd/MM/yyyy")</td>
+                            <td>@(item.NgayTra.HasValue ? item.NgayTra.Value.ToString("dd/MM/yyyy") : "Chưa trả")</td>
+                        </tr>
+                        stt++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-muted fst-italic py-4">
+                            Bạn chưa có lịch sử mượn sách.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* Tăng kích thước font cho bảng */
+    table.table {
+        font-size: 1.1rem;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    /* Header bảng màu xanh bootstrap */
+    thead.table-primary {
+        background-color: #0d6efd;
+    }
+
+        thead.table-primary th {
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+        }
+
+    tbody tr:hover {
+        background-color: #e9f0ff;
+        cursor: default;
+    }
+
+    tbody td {
+        vertical-align: middle;
+        padding: 12px 15px;
+    }
+
+    /* Chữ cảnh báo khi không có dữ liệu */
+    .text-muted.fst-italic {
+        font-size: 1.1rem;
+    }
+</style>

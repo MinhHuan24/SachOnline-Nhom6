@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="879ce92e9c8743ac9d62cfac6be51db2" Name="Diagram1" ZoomLevel="54">
+        <EntityTypeShape EntityType="SachOnlineModel.ADMIN" Width="1.5" PointX="10.5" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.CHITIETDATHANG" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.CHUDE" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.COMMENT" Width="1.5" PointX="6.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.DONDATHANG" Width="1.5" PointX="3" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.KHACHHANG" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.MENU" Width="1.5" PointX="8.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.NHAXUATBAN" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.SACH" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.sysdiagram" Width="1.5" PointX="9.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.TACGIA" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.TRANGTIN" Width="1.5" PointX="10.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SachOnlineModel.VIETSACH" Width="1.5" PointX="8.25" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="SachOnlineModel.FK_CTDH_DDH" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_CTDH_S" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_S_CD" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_CM_S" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_DDH_KH" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_Sach_NXB" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_VS_S" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_VS_TG" ManuallyRouted="false" />
+        <AssociationConnector Association="SachOnlineModel.FK_CM_KH" />
+        <EntityTypeShape EntityType="SachOnlineModel.MuonTra" Width="1.5" PointX="5.25" PointY="11.375" />
+        <AssociationConnector Association="SachOnlineModel.FK__MuonTra__MaKH__29221CFB" />
+        <AssociationConnector Association="SachOnlineModel.FK__MuonTra__MaSach__2A164134" />
+        <EntityTypeShape EntityType="SachOnlineModel.PhieuMuon" Width="1.5" PointX="8.25" PointY="11.625" />
+        <AssociationConnector Association="SachOnlineModel.FK__PhieuMuon__MaKH__42E1EEFE" />
+        <AssociationConnector Association="SachOnlineModel.FK__PhieuMuon__MaSac__43D61337" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

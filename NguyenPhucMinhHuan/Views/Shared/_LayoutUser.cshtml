@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sách Online</title>
+
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+    <style type="text/css">
+        .imgbook {
+            transition: all 1s ease-in;
+            width: 400px;
+        }
+
+            .imgbook:hover {
+                transform: scale(0.9);
+                cursor: pointer;
+            }
+
+        .imgsachbannhieu {
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    @Html.Action("PartialNav", "NguyenPhucMinhHuan")
+    @Html.Action("_SliderPartial", "NguyenPhucMinhHuan")
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+
+                @Html.Action("ChuDePartial", "NguyenPhucMinhHuan")
+                <br>
+                @Html.Action("NhaXuatBanPartial", "NguyenPhucMinhHuan")
+
+            </div>
+
+            @RenderBody()
+
+        </div>
+        <hr>
+    </div>
+    @RenderSection("SachBanNhieu", required: false)
+
+    @Html.Action("FooterPartial", "NguyenPhucMinhHuan")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+<script>
+    // Thời gian session timeout thực tế (2 phút = 120 giây)
+    var sessionTimeoutDuration = 2 * 60 * 1000; // 120000 milliseconds
+
+    // Thời gian cảnh báo trước khi hết session (ví dụ: 10 giây trước khi hết)
+    var warningBeforeTimeout = 10 * 1000; // 10000 milliseconds
+
+    var lastActivityTime = new Date().getTime(); // Thời gian hoạt động cuối cùng
+    var timeoutCheckInterval; // Biến lưu trữ setInterval
+    var warningDisplayed = false; // Cờ để đảm bảo cảnh báo chỉ hiển thị một lần
+    var finalActionTaken = false; // Cờ để đảm bảo hành động cuối cùng chỉ thực hiện một lần
+
+    function startTimeoutCheck() {
+        // Xóa interval cũ nếu có để tránh trùng lặp
+        if (timeoutCheckInterval) {
+            clearInterval(timeoutCheckInterval);
+        }
+
+        // Thiết lập interval để kiểm tra mỗi giây hoặc vài giây
+        timeoutCheckInterval = setInterval(function () {
+            var currentTime = new Date().getTime();
+            var inactivityDuration = currentTime - lastActivityTime;
+
+            if (inactivityDuration >= (sessionTimeoutDuration - warningBeforeTimeout) && !warningDisplayed) {
+                // Hiển thị cảnh báo sắp hết hạn
+                alert("Phiên đăng nhập của bạn sẽ hết hạn sau khoảng " + (warningBeforeTimeout / 1000) + " giây. Vui lòng hoạt động để duy trì phiên.");
+                warningDisplayed = true;
+            }
+
+            if (inactivityDuration >= sessionTimeoutDuration && !finalActionTaken) {
+                // Thông báo quá thời gian và thực hiện đăng xuất/chuyển hướng
+                finalActionTaken = true; // Đặt cờ để tránh lặp lại
+                clearInterval(timeoutCheckInterval); // Dừng interval
+                performLogoutAndRedirect();
+            }
+        }, 1000); // Kiểm tra mỗi 1 giây
+    }
+
+    function resetActivityTimer() {
+        lastActivityTime = new Date().getTime(); // Cập nhật thời gian hoạt động cuối cùng
+        warningDisplayed = false; // Reset cờ cảnh báo
+        finalActionTaken = false; // Reset cờ hành động cuối cùng
+        startTimeoutCheck(); // Khởi động lại/đảm bảo timer đang chạy
+    }
+
+    function performLogoutAndRedirect() {
+        alert("Quá thời gian đăng nhập (2 phút). Bạn hãy đăng nhập lại.");
+
+        // Gọi action Logout trên server
+        $.ajax({
+            url: '@Url.Action("Logout", "User")', // Đường dẫn đến action Logout 
+            type: 'POST', // Hoặc GET, tùy theo cách bạn cấu hình Logout
+            success: function (response) {
+                // Kiểm tra xem server có trả về URL chuyển hướng không
+                if (response.success && response.redirectUrl) {
+                    window.location.href = response.redirectUrl;
+                } else {
+                    // Nếu không có URL chuyển hướng, vẫn chuyển hướng đến trang đăng nhập mặc định
+                    window.location.href = '@Url.Action("DangNhap", "User")';
+                }
+            },
+            error: function () {
+                // Xử lý lỗi nếu AJAX request thất bại (ví dụ: mất mạng)
+                // Vẫn cố gắng chuyển hướng để người dùng đăng nhập lại
+                window.location.href = '@Url.Action("DangNhap", "User")';
+            }
+        });
+    }
+
+    // Lắng nghe các sự kiện hoạt động của người dùng để reset timer
+    $(document).on('mousemove keypress scroll click', function () {
+        resetActivityTimer();
+    });
+
+    // Bắt đầu timer khi trang được tải xong
+    $(document).ready(function () {
+        startTimeoutCheck();
+    });
+
+    // Cài đặt chung cho AJAX để bắt lỗi 401 (Unauthorized) từ server
+    // Điều này rất quan trọng nếu session hết hạn ở phía server mà không được timer JS phát hiện kịp thời.
+    $.ajaxSetup({
+        statusCode: {
+            401: function () {
+                // Nếu một yêu cầu AJAX nhận được 401, có nghĩa là phiên đã hết hạn.
+                // Dừng timer và thực hiện hành động đăng xuất.
+                if (!finalActionTaken) { // Đảm bảo chỉ thực hiện một lần
+                    finalActionTaken = true;
+                    clearInterval(timeoutCheckInterval);
+                    alert("Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại.");
+                    window.location.href = '@Url.Action("DangNhap", "User")';
+                }
+            }
+        }
+    });
+</script>

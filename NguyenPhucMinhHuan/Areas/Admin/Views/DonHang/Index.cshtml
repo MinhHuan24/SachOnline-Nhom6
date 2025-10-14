@@ -1,0 +1,96 @@
+﻿@model PagedList.IPagedList<NguyenPhucMinhHuan.Models.DONDATHANG>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var deliveryStatuses = new Dictionary<int, string>
+    {
+        { 1, "Chờ xác nhận" },
+        { 2, "Đang xử lý" },
+        { 3, "Đang giao" },         // Trạng thái bạn muốn hiển thị
+        { 4, "Giao thành công" },   // Trạng thái bạn muốn hiển thị
+        { 5, "Đã hủy" }
+        // Thêm các trạng thái khác nếu có
+    };
+
+    string GetDeliveryStatusDescription(int? status)
+    {
+        // Kiểm tra nếu status có giá trị (không phải null) VÀ giá trị đó có trong từ điển
+        if (status.HasValue && deliveryStatuses.TryGetValue(status.Value, out string description))
+        {
+            return description; // Trả về chữ nếu tìm thấy trong từ điển
+        }
+        // Nếu status là null hoặc giá trị không hợp lệ, trả về "Không rõ"
+        return "Không rõ";
+    }
+}
+
+<h2 class="text-center">QUẢN LÝ ĐƠN HÀNG</h2>
+<hr />
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Mã Đơn hàng</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Ngày giao (dự kiến)</th>
+            <th>Đã thanh toán</th>
+            <th>Tình trạng giao hàng</th>
+            <th></th> @* Cột cho các Action (Chi tiết, Sửa, Xóa) *@
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.MaDonHang)</td>
+                    @* Hiển thị tên khách hàng qua Navigation Property *@
+                    <td>@Html.DisplayFor(modelItem => item.KHACHHANG.HoTen)</td> @* Đảm bảo tên Navigation Property là KHACHHANG *@
+                    @* Sử dụng Html.FormatValue cho Ngày đặt *@
+                    <td>@Html.FormatValue(item.NgayDat, "{0:dd/MM/yyyy}")</td>
+                    @* Sử dụng Html.FormatValue cho Ngày giao *@
+                    <td>@Html.FormatValue(item.NgayGiao, "{0:dd/MM/yyyy}")</td>
+                    <td>@(item.DaThanhToan ?? false ? "Rồi" : "Chưa")</td>
+                    @* Hiển thị trạng thái giao hàng (bạn có thể cần ánh xạ số sang chữ) *@
+                    <td>@GetDeliveryStatusDescription(item.TinhTrangGiaoHang)</td>
+                    <td>
+                        @Html.ActionLink("Chi tiết", "Details", new { id = item.MaDonHang }, new { @class = "btn btn-info btn-sm" }) |
+                        @Html.ActionLink("Sửa", "Edit", new { id = item.MaDonHang }, new { @class = "btn btn-warning btn-sm" }) |
+                        @Html.ActionLink("Xóa", "Delete", new { id = item.MaDonHang }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">Không tìm thấy đơn hàng nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* Phần phân trang *@
+@if (Model != null)
+{
+    <div class="text-center">
+        Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+        <div class="pagination-container">
+            @* Thêm div bao quanh để căn giữa *@
+            @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchTerm = ViewBag.SearchTerm, tinhTrang = ViewBag.TinhTrangFilter })) @* Thêm tham số tìm kiếm/lọc nếu có *@
+        </div>
+    </div>
+}
+
+@* CSS cơ bản cho phân trang *@
+<style>
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+</style>

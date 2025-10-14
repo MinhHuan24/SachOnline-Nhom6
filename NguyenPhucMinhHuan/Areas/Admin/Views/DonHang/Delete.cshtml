@@ -1,0 +1,50 @@
+﻿@model NguyenPhucMinhHuan.Models.DONDATHANG
+
+@{
+    ViewBag.Title = "Xóa Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center">XÁC NHẬN XÓA ĐƠN HÀNG</h2>
+<hr />
+
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa đơn hàng này không?</h3>
+
+<div>
+    <h4>Thông tin Đơn hàng</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Mã Đơn hàng:</dt>
+        <dd>@Html.DisplayFor(model => model.MaDonHang)</dd>
+
+        <dt>Khách hàng:</dt>
+        <dd>@Html.DisplayFor(model => model.KHACHHANG.HoTen)</dd>
+
+        <dt>Ngày đặt:</dt>
+        @* Sử dụng Html.FormatValue cho Ngày đặt *@
+        <dd>@Html.FormatValue(Model.NgayDat, "{0:dd/MM/yyyy}")</dd>
+
+        <dt>Ngày giao (dự kiến):</dt>
+        @* Sử dụng Html.FormatValue cho Ngày giao *@
+        <dd>@Html.FormatValue(Model.NgayGiao, "{0:dd/MM/yyyy}")</dd>
+
+        <dt>Đã thanh toán:</dt>
+        <dd>@(Model.DaThanhToan ?? false ? "Rồi" : "Chưa")</dd>
+
+        <dt>Tình trạng giao hàng:</dt>
+        <dd>@Html.DisplayFor(model => model.TinhTrangGiaoHang)</dd>
+    </dl>
+
+    <hr />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>
+

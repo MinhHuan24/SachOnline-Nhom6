@@ -1,0 +1,342 @@
+﻿@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+@* CSS tích hợp trực tiếp vào View.
+    TỐT NHẤT bạn nên chuyển phần này vào file CSS riêng để quản lý tốt hơn. *@
+<style type="text/css">
+    /* General Page Styling */
+    body {
+        background-color: #f8f9fa; /* Light grey background for the page */
+    }
+
+    /* Form Table Styling */
+    .form-table {
+        width: 100%;
+        max-width: 500px; /* Max width for the form table */
+        margin: 0 auto; /* Center the table on the page */
+        padding: 30px;
+        border: 1px solid #e0e0e0; /* Light border */
+        border-radius: 10px; /* Rounded corners */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Soft shadow */
+        background-color: #ffffff; /* White background for the form */
+        box-sizing: border-box; /* Include padding and border in element's total width */
+    }
+
+        .form-table td {
+            padding: 12px 15px; /* Padding for table cells */
+            vertical-align: middle; /* Vertically align content in middle */
+            line-height: 1.5;
+        }
+
+            .form-table td:first-child {
+                width: 150px; /* Fixed width for labels column */
+                text-align: right; /* Align labels to the right */
+                padding-right: 25px; /* Space between label and input */
+                font-weight: bold; /* Bold labels */
+                color: #555; /* Darker color for labels */
+            }
+
+    /* Input Field Styling */
+    .form-control {
+        width: calc(100% - 10px); /* Adjust width to account for padding and border */
+        padding: 10px 12px;
+        border: 1px solid #ced4da; /* Standard border color */
+        border-radius: 5px; /* Rounded corners for inputs */
+        box-sizing: border-box; /* Include padding and border in total width */
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth transition on focus */
+    }
+
+        .form-control:focus {
+            border-color: #80bdff; /* Blue border on focus */
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Blue shadow on focus */
+        }
+
+    /* Password Visibility Toggle */
+    .password-container {
+        position: relative; /* Container for positioning icon */
+    }
+
+        .password-container .form-control {
+            padding-right: 40px; /* Space for the eye icon */
+            width: 100% !important; /* Ensure input fills container */
+        }
+
+    .field-icon {
+        position: absolute;
+        right: 15px; /* Distance from right edge of input */
+        top: 50%;
+        transform: translateY(-50%); /* Vertically center icon */
+        cursor: pointer; /* Change cursor on hover */
+        color: #999; /* Icon color */
+        z-index: 2; /* Ensure icon is above input */
+        font-size: 1.1em;
+        transition: color 0.2s ease-in-out; /* Smooth color transition on hover */
+    }
+
+        .field-icon:hover {
+            color: #333; /* Darker color on hover */
+        }
+
+    /* Error Message Styling */
+    .error-message {
+        color: #dc3545; /* Bootstrap red for errors */
+        font-size: 0.85em;
+        margin-top: 5px;
+        display: block; /* Ensure error message is on its own line */
+    }
+
+    /* Submit Button Styling */
+    .btn-primary {
+        padding: 10px 25px;
+        font-size: 1.1em;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+        background-color: #007bff; /* Bootstrap blue */
+        border-color: #007bff;
+        color: #fff; /* White text */
+        transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004085;
+        }
+
+    /* CAPTCHA Styling */
+    .captcha-container {
+        display: flex; /* Use flexbox for aligning items */
+        align-items: center; /* Vertically center items */
+        flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+        gap: 10px; /* Space between elements */
+    }
+
+    .captcha-text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #007bff;
+        background-color: #f0f0f0;
+        padding: 5px 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        letter-spacing: 2px;
+        min-width: 100px; /* Ensure minimum width */
+        text-align: center;
+        user-select: none; /* Prevent text selection */
+    }
+
+    .captcha-container .form-control { /* Specific styling for CAPTCHA input */
+        /* Điều chỉnh kích thước ô CAPTCHA */
+        width: 120px; /* Fixed width for a more compact input */
+        flex-grow: 0; /* Prevent it from growing */
+        flex-shrink: 0; /* Prevent it from shrinking */
+    }
+
+    .refresh-captcha-link {
+        color: #007bff;
+        /* text-decoration: underline; */ /* Bỏ gạch chân vì giờ dùng icon */
+        cursor: pointer;
+        white-space: nowrap; /* Prevent line break */
+        font-size: 1.3em; /* Kích thước lớn hơn cho icon */
+        display: flex; /* Để căn giữa icon */
+        align-items: center; /* Căn giữa icon */
+        justify-content: center; /* Căn giữa icon */
+        padding: 5px; /* Thêm padding cho khu vực click */
+        border-radius: 50%; /* Làm cho khu vực hover trông tròn trịa */
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        .refresh-captcha-link:hover {
+            background-color: rgba(0, 123, 255, 0.1); /* Nền nhẹ khi hover */
+            text-decoration: none; /* Đảm bảo không có gạch chân khi hover */
+        }
+
+
+    /* Remember Me Checkbox */
+    label {
+        display: flex; /* Use flex to align checkbox and text */
+        align-items: center; /* Vertically align */
+        gap: 5px; /* Space between checkbox and text */
+        margin-bottom: 0; /* Remove default margin for label */
+        color: #555; /* Text color */
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2); /* Slightly larger checkbox */
+    }
+
+    /* Social Login / Forgot Password Links */
+    .auth-link-group {
+        display: flex;
+        flex-wrap: wrap; /* Allow links to wrap on small screens */
+        justify-content: center; /* Center links */
+        gap: 15px; /* Space between links */
+        width: 100%;
+        padding-top: 15px;
+    }
+
+        .auth-link-group a {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            white-space: nowrap; /* Prevent text wrapping inside button */
+        }
+
+            .auth-link-group a i {
+                margin-right: 8px;
+                font-size: 1.1em;
+            }
+
+    /* Google specific link */
+    .google-login-link {
+        background-color: #db4437; /* Google Red */
+        color: #fff;
+    }
+
+        .google-login-link:hover {
+            background-color: #c1352a;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+    /* Forgot password link */
+    .forgot-password-link {
+        background-color: #6c757d; /* Bootstrap secondary gray */
+        color: #fff;
+    }
+
+        .forgot-password-link:hover {
+            background-color: #5a6268;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+    /* Page Title and Message Styling */
+    h2, h4 {
+        margin-top: 20px;
+        margin-bottom: 25px;
+        text-align: center;
+        color: #333; /* Darker color for headings */
+    }
+
+        h4[style*="color:red"] { /* Specific for error messages from ViewBag.ThongBao */
+            color: #dc3545 !important;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 10px;
+        }
+</style>
+
+@* Hiển thị thông báo chung (có thể là lỗi hoặc thông báo khác) *@
+<h4 style="color:red; text-align:center;">@ViewBag.ThongBao</h4>
+
+<h2 style="text-align:center;">ĐĂNG NHẬP</h2>
+
+<table class="form-table" align="center">
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        <tr>
+            <td>Tên đăng nhập: </td>
+            <td>
+                @Html.TextBox("TenDN", Request.Cookies["TenDN"] != null ? Request.Cookies["TenDN"].Value : "", new { @class = "form-control", placeholder = "Tên đăng nhập của bạn" })
+                <span class="error-message">@ViewData["Err1"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Mật khẩu: </td>
+            <td>
+                <div class="password-container">
+                    @Html.Password("MatKhau", Request.Cookies["MatKhau"] != null ? Request.Cookies["MatKhau"].Value : "", new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                    <span toggle="#MatKhau" class="fa fa-fw fa-eye field-icon toggle-password"></span>
+                </div>
+                <span class="error-message">@ViewData["Err2"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Mã xác nhận: </td>
+            <td>
+                <div class="captcha-container">
+                    <span id="captchaDisplay" class="captcha-text">
+                        @ViewBag.CaptchaText
+                    </span>
+                    @Html.TextBox("Captcha", "", new { @autocomplete = "off", @class = "form-control", placeholder = "Nhập mã xác nhận" })
+                    <a href="javascript:void(0);" onclick="refreshCaptcha()" class="refresh-captcha-link">
+                        <i class="fas fa-sync-alt"></i>
+                    </a>
+                </div>
+                @* Giả định bạn có một ViewBag riêng cho lỗi CAPTCHA, ví dụ: ViewBag.CaptchaErrorMessage *@
+                <span class="error-message">@ViewBag.CaptchaErrorMessage</span>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <label>
+                    @Html.CheckBox("remember") <span style="font-style:italic">Nhớ thông tin đăng nhập</span>
+                </label>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div class="auth-link-group">
+                    <a class="google-login-link" href="@ViewBag.response">
+                        <i class="fa-brands fa-google"></i> Đăng nhập với Google
+                    </a>
+                    <a class="forgot-password-link" href="@Url.Action("QuenMatKhau", "User")">
+                        Quên mật khẩu?
+                    </a>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="submit" value="Đăng nhập" class="btn btn-primary" />
+            </td>
+        </tr>
+    }
+</table>
+
+@* JavaScript cho chức năng hiện/ẩn mật khẩu và làm mới CAPTCHA.
+Được đặt trong @section scripts để đảm bảo jQuery đã được tải trước đó từ _LayoutUser.cshtml. *@
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            // Chức năng hiện/ẩn mật khẩu
+            $(".toggle-password").click(function() {
+                $(this).toggleClass("fa-eye fa-eye-slash"); // Chuyển đổi icon mắt mở/mắt nhắm
+                var input = $($(this).attr("toggle")); // Lấy input tương ứng
+                if (input.attr("type") == "password") {
+                    input.attr("type", "text"); // Hiện mật khẩu
+                } else {
+                    input.attr("type", "password"); // Ẩn mật khẩu
+                }
+            });
+        });
+
+        // Chức năng làm mới CAPTCHA
+        // Hàm này được đặt bên ngoài $(document).ready() để có thể gọi được từ onclick="refreshCaptcha()"
+        function refreshCaptcha() {
+            $.ajax({
+                url: '@Url.Action("RefreshCaptcha", "User")', // Gọi Action RefreshCaptcha trong UserController
+                type: 'GET',
+                success: function(data) {
+                    $('#captchaDisplay').text(data); // Cập nhật text hiển thị CAPTCHA
+                    $('#Captcha').val(''); // Xóa ô nhập liệu CAPTCHA sau khi làm mới
+                },
+                error: function(xhr, status, error) {
+                    console.error("Lỗi khi làm mới CAPTCHA:", error);
+                }
+            });
+        }
+    </script>
+}

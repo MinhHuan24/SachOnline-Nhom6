@@ -1,0 +1,209 @@
+﻿@model NguyenPhucMinhHuan.Models.SACH
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<script src="~/Areas/Plugin/ckfinder/ckfinder.js"></script>
+<script src="~/Areas/Plugin/ckeditor/ckeditor.js"></script>
+<script src="~/ckeditor/ckeditor.js"></script>
+
+<style>
+    h2 {
+        text-align: center;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+
+    .form-horizontal {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group .form-control {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-group input[type="file"] {
+            padding: 5px;
+        }
+
+        .form-group input[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+            .form-group input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+
+        .form-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+            /* Hide the spinner for number inputs */
+            .form-group input[type="number"]::-webkit-outer-spin-button,
+            .form-group input[type="number"]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+        .form-group .btn-default {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+            .form-group .btn-default:hover {
+                background-color: #0056b3;
+            }
+
+    .text-danger {
+        color: #d9534f;
+        font-size: 14px;
+    }
+
+    /* Link back to the book management page */
+    div a {
+        display: inline-block;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #4CAF50;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+        div a:hover {
+            color: #45a049;
+        }
+</style>
+
+<h2>CẬP NHẬT THÔNG TIN SÁCH</h2>
+
+@using (Html.BeginForm("Edit", "Sach", new { area = "Admin" }, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.MaSach) <!-- Giữ mã sách khi post -->
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Tên sách -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Tên sách:</label>
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.TenSach, new { @class = "form-control", required = "required" })
+            </div>
+        </div>
+
+        <!-- Mô tả -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Mô tả:</label>
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", @id = "mota" })
+                <script>
+                    var editor = CKEDITOR.replace('mota', {
+                        filebrowserBrowseUrl: '/Areas/Plugin/ckfinder/ckfinder.html',
+                        filebrowserImageBrowseUrl: '/Areas/Plugin/ckfinder/ckfinder.html?type=Images',
+                        filebrowserUploadUrl: '/Areas/Plugin/ckfinder/core/connector/aspx/connector.aspx?command=QuickUpload&type=Files',
+                        filebrowserImageUploadUrl: '/Areas/Plugin/ckfinder/core/connector/aspx/connector.aspx?command=QuickUpload&type=Images'
+                    });
+                    CKFinder.setupCKEditor(editor);
+                </script>
+            </div>
+        </div>
+
+        <!-- Ảnh bìa -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Ảnh bìa hiện tại:</label>
+            <div class="col-md-10">
+                <img src="~/Images/@Model.AnhBia" alt="Ảnh bìa" style="max-width: 150px;" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Chọn ảnh mới (nếu muốn):</label>
+            <div class="col-md-10">
+                <input type="file" name="fFileUpload" />
+                @ViewBag.ThongBao
+            </div>
+        </div>
+
+        <!-- Ngày cập nhật -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Ngày cập nhật:</label>
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NgayCapNhat, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+            </div>
+        </div>
+
+        <!-- Số lượng -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Số lượng:</label>
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.SoLuongTon, new { @class = "form-control", @type = "number", @min = "1", @required = "required" })
+            </div>
+        </div>
+
+        <!-- Giá bán -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Giá bán:</label>
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.GiaBan, new { @class = "form-control", @type = "number", @min = "1", @required = "required" })
+            </div>
+        </div>
+
+        <!-- Chủ đề -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Chủ đề:</label>
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.MaCD, ViewBag.MaCD as SelectList, "Chọn Chủ đề", new { @class = "form-control" })
+            </div>
+        </div>
+
+        <!-- Nhà xuất bản -->
+        <div class="form-group">
+            <label class="control-label col-md-2">Nhà xuất bản:</label>
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.MaNXB, ViewBag.MaNXB as SelectList, "Chọn Nhà xuất bản", new { @class = "form-control" })
+            </div>
+        </div>
+
+        <!-- Submit button -->
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu thay đổi" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("VỀ TRANG QUẢN LÝ SÁCH", "Index")
+</div>
+

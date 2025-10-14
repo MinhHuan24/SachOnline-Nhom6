@@ -1,0 +1,35 @@
+﻿@using NguyenPhucMinhHuan.Models
+@{
+    ViewBag.Title = "Xác Nhận Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+
+            <div class="mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="green" class="bi bi-check-circle-fill mb-3" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03a.75.75 0 0 0 1.08 0L12.03 7a.75.75 0 1 0-1.06-1.06L7.5 9.44 5.53 7.47a.75.75 0 1 0-1.06 1.06l2.5 2.5z" />
+                </svg>
+            </div>
+
+            <h2 class="text-success mb-3">Đặt Hàng Thành Công!</h2>
+            <p class="lead">
+                Cảm ơn quý khách đã đặt hàng tại cửa hàng của chúng tôi.<br />
+                Đơn hàng của quý khách đã được ghi nhận và đang được xử lý.<br />
+                Chúng tôi sẽ liên hệ quý khách trong thời gian sớm nhất và đảm bảo giao hàng đúng hạn.
+            </p>
+
+            <div class="mt-4">
+                @Html.ActionLink("Về Trang Chủ", "Index", "NguyenPhucMinhHuan", null, new { @class = "btn btn-primary btn-lg" })
+            </div>
+
+            <hr class="my-5" />
+
+            <div class="text-muted small">
+                Nếu có bất kỳ câu hỏi hay yêu cầu hỗ trợ nào, vui lòng liên hệ qua hotline: <strong>1900 1234</strong> hoặc email: <a href="nhasachonline@gmail.com">support@nhasachonline.com</a>.
+            </div>
+        </div>
+    </div>
+</div>

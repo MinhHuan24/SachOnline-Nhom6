@@ -1,0 +1,138 @@
+﻿@model NguyenPhucMinhHuan.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "EditKH";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Điều chỉnh thông tin khách hàng</h2>
+
+@using (Html.BeginForm("EditKH", "QLKhachHang", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    
+<div class="form-horizontal">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="form-group">
+        <label>Mã khách hàng:</label>
+        <div>
+            @Html.TextBoxFor(model => model.MaKH, new { @readonly = "readonly", @class = "form-control" })
+            @Html.HiddenFor(model => model.MaKH)
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Họ & tên</label>
+        <div>
+            @Html.TextBoxFor(model => model.HoTen, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Tài khoản</label>
+        <div>
+            @Html.TextBoxFor(model => model.TaiKhoan, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Mật khẩu</label>
+        <div>
+            @Html.TextBoxFor(model => model.MatKhau, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <div>
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        <div>
+            @Html.TextBoxFor(model => model.DiaChi, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        <div>
+            @Html.TextBoxFor(model => model.DienThoai, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="text-right">
+            <input type="submit" value="Lưu thông tin" class="btn btn-warning" />
+            <a href="@Url.Action("IndexKH", "QLKhachHang", new { area = "Admin" })" class="btn btn-primary">Quay về danh sách khách hàng</a>
+        </div>
+    </div>
+</div>
+}
+
+<style>
+    /* Styling the form container */
+    .form-horizontal {
+        background: #f9f9f9;
+        padding: 40px 80px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Section title */
+    h2 {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    /* Form group styles */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        /* Label styles */
+        .form-group label {
+            font-size: 15px;
+            color: dimgray;
+            //font-weight: bold;
+            text-align: left;
+        }
+
+    /* Input fields and textarea */
+    .form-control {
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease-in-out;
+        width: 100%;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+
+    /* File upload styling */
+    input[type="file"] {
+        margin-top: 5px;
+    }
+
+    /* Validation messages */
+    .text-danger {
+        color: #d9534f;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .btn {
+        text-align: center;
+    }
+
+</style>

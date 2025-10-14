@@ -1,0 +1,102 @@
+﻿@using NguyenPhucMinhHuan.Models;
+@using PagedList.Mvc;
+@model PagedList.PagedList<NguyenPhucMinhHuan.Models.SACH>
+
+@{
+    ViewBag.Title = "SearchPhanTrang";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+@if (Model != null)
+{
+    <p>
+        <input type="text" name="strSearch" value="@ViewBag.strSearch" placeholder="Nhập sản phẩm cần tìm..." size="100" />
+        <input type="submit" value="Tìm kiếm" />
+    </p>
+    if (Model.Count() > 0)
+    {
+        <h2>Tìm thấy @Model.Count() kết quả với từ khóa: @ViewBag.strSearch</h2>
+
+        <table class="table">
+            <tr>
+                <th>
+                    STT
+                </th>
+                <th>
+                    Tên sách
+                </th>
+                <th>
+                    Mô tả
+                </th>
+                <th>
+                    Hình sách
+                </th>
+                <th>
+                    Giá bán
+                </th>
+                <th>
+                    Tên chủ đề
+                </th>
+                <th>
+                    Tên nhà xuất bản
+                </th>
+                <th></th>
+            </tr>
+            @{
+                int i = 0;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @(++i)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TenSach)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MoTa)
+                    </td>
+                    <td>
+                        <img src="~/Images/@item.AnhBia" style="width:100px" />
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.GiaBan)
+                    </td>
+                    <td>
+                        @item.CHUDE.TenChuDe
+                    </td>
+                    <td>
+                        @item.NHAXUATBAN.TenNXB
+                    </td>
+                    <td>
+                        <a href="@Url.Action("ChiTiet", "NguyenPhucMinhHuan"), new { id = item.MaSach }, " NguyenPhucMinhHuan") />
+
+                    </td>
+                </tr>
+            }
+
+        </table>
+        <div>
+            Trang
+            @(Model.PageCount<Model.PageNumber?0:Model.PageNumber)/ @Model.PageCount
+        </div>
+        <div class="MenuTrang">
+            @Html.PagedListPager(Model, page => Url.Action("SearchPhanTrang",
+                      new { page = page, strSearch = ViewBag.strSearch }))
+        </div>
+
+        <style>
+            .MenuTrang {
+                display: inline;
+                text-align: center;
+            }
+        </style>
+
+    }
+    else
+    {
+        <h2>Không tìm thấy kết quả nào với từ khóa: @ViewBag.strSearch</h2>
+    }
+
+}

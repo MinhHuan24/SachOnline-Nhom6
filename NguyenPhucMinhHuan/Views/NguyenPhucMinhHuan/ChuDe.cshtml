@@ -1,0 +1,33 @@
+﻿@model IEnumerable<NguyenPhucMinhHuan.Models.CHUDE>
+
+@{
+    ViewBag.Title = "ChuDe";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<h2>Danh sách chủ đề</h2>
+
+
+<table class="table">
+    <tr>
+        <th>
+            MÃ CHỦ ĐỀ
+        </th>
+        <th>
+            TÊN CHỦ ĐỀ
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaCD)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenChuDe)
+            </td>
+        </tr>
+    }
+
+</table>

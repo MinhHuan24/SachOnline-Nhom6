@@ -1,0 +1,71 @@
+﻿@using NguyenPhucMinhHuan.Models
+@model List<GioHang>
+@{
+    ViewBag.Title = "GioHang";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-success mb-4">THÔNG TIN GIỎ HÀNG</h2>
+
+    <div class="table-responsive mb-5">
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Mã Sách</th>
+                    <th>Tên Sách</th>
+                    <th>Ảnh Bìa</th>
+                    <th>Số Lượng</th>
+                    <th>Đơn Giá</th>
+                    <th>Thành Tiền</th>
+                    <th colspan="3">Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.iMaSach</td>
+                        <td>@item.sTenSach</td>
+                        <td>
+                            <img src="~/Images/@item.sAnhBia" style="width: 80px;" alt="Ảnh bìa sách" />
+                        </td>
+                        <td>
+                            @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { iMaSach = item.iMaSach }, FormMethod.Post))
+                            {
+                                <input type="number" min="1" name="txtSoLuong" value="@item.iSoLuong" class="form-control form-control-sm" style="width:70px; display:inline-block;" />
+                            }
+                        </td>
+                        <td>@string.Format("{0:#,##0,0}", item.dDonGia)</td>
+                        <td>@string.Format("{0:#,##0,0}", item.dThanhTien)</td>
+
+                        <td>
+                            @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { iMaSach = item.iMaSach }, FormMethod.Post))
+                            {
+                                <input type="submit" value="Cập nhật" class="btn btn-sm btn-primary" />
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("ChiTiet", "NguyenPhucMinhHuan", new { id = item.iMaSach })" class="btn btn-sm btn-info">Chi tiết</a>
+                        </td>
+                        <td>
+                            @Html.ActionLink("Xóa", "XoaSPKhoiGioHang", new { iMaSach = item.iMaSach }, new { @class = "btn btn-sm btn-danger", onclick = "return confirm('Bạn có chắc muốn xóa sách này khỏi giỏ hàng?');" })
+                        </td>
+                    </tr>
+                }
+                <tr class="text-danger font-weight-bold">
+                    <td colspan="3" class="text-end">Tổng số lượng:</td>
+                    <td>@string.Format("{0:#,##0}", ViewBag.TongSoLuong)</td>
+                    <td colspan="2" class="text-end">Tổng tiền:</td>
+                    <td colspan="3">@string.Format("{0:#,##0,0}", ViewBag.TongTien) VNĐ</td>
+                </tr>
+                <tr>
+                    <td colspan="9" class="text-end">
+                        @Html.ActionLink("Xóa giỏ hàng", "XoaGioHang", null, new { @class = "btn btn-outline-danger me-2", onclick = "return confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?');" })
+                        @Html.ActionLink("ĐẶT HÀNG", "DatHang", "GioHang", null, new { @class = "btn btn-success" })
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
